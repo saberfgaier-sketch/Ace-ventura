@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-[#0b0f19] text-slate-100 select-none">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ace Ventura : Détective Privé</title>
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- React & ReactDOM v18 Production CDNs -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  
+  <!-- Babel Standalone compiler to compile JSX in-browser -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* Premium visual animations & interactions */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .vibrate-active {
+      animation: shake 0.3s ease-in-out;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+      15% { transform: translate(-50%, -50%) rotate(-12deg) scale(1.1); }
+      30% { transform: translate(-50%, -50%) rotate(12deg) scale(1.1); }
+      45% { transform: translate(-50%, -50%) rotate(-8deg) scale(1.1); }
+      60% { transform: translate(-50%, -50%) rotate(8deg) scale(1.1); }
+      75% { transform: translate(-50%, -50%) rotate(-4deg) scale(1.05); }
+      90% { transform: translate(-50%, -50%) rotate(4deg) scale(1.05); }
+    }
+    .wiggle-effect {
+      animation: wiggle 0.4s ease-out forwards;
+    }
+
+    @keyframes float-up {
+      0% { transform: translate(-50%, -50%) translateY(0) scale(0.8); opacity: 0; }
+      20% { transform: translate(-50%, -50%) translateY(-6px) scale(1.15); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate(-50%, -50%) translateY(-25px) scale(1); opacity: 0; }
+    }
+    .float-text-active {
+      animation: float-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes mclick {
+      0% { transform: translate(-50%, -50%) scale(0) rotate(-45deg); opacity: 0; }
+      25% { transform: translate(-50%, -50%) scale(1.3) rotate(15deg); opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(0.8) rotate(0deg); opacity: 0; }
+    }
+    .miss-click-animate {
+      animation: mclick 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulse-wave {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+    }
+    .wave-animate {
+      animation: pulse-wave 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    }
+
+    @keyframes transition-closing {
+      0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+      100% { transform: scale(38) rotate(15deg); opacity: 1; }
+    }
+    @keyframes transition-opening {
+      0% { transform: scale(38) rotate(15deg); opacity: 1; }
+      100% { transform: scale(0) rotate(55deg); opacity: 0; }
+    }
+    .transition-closing-active {
+      animation: transition-closing 0.5s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+    .transition-opening-active {
+      animation: transition-opening 0.5s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+
+    @keyframes petal-fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+    .petal-animate {
+      animation: petal-fall var(--duration) linear infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes part-anim {
+      0% { left: var(--cx); top: var(--cy); transform: scale(0.8) rotate(0deg); opacity: 1; }
+      30% { left: var(--mx); top: var(--my); transform: scale(1.25); opacity: 1; }
+      100% { left: var(--tx); top: var(--ty); transform: scale(0) rotate(540deg); opacity: 0; }
+    }
+    .part-bullet {
+      animation: part-anim var(--speed) cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes spike-leap {
+      0% { left: -20%; top: 70%; transform: scale(0.3) rotate(45deg); opacity: 0; }
+      25% { left: var(--target-x); top: calc(var(--target-y) - 18%); transform: scale(1.2) rotate(12deg); opacity: 1; }
+      35% { left: var(--target-x); top: calc(var(--target-y) - 24%); transform: scale(1.3) rotate(-8deg); opacity: 1; }
+      45% { left: var(--target-x); top: calc(var(--target-y) - 18%); transform: scale(1.2) rotate(12deg); opacity: 1; }
+      55% { left: var(--target-x); top: calc(var(--target-y) - 24%); transform: scale(1.3) rotate(-8deg); opacity: 1; }
+      65% { left: var(--target-x); top: calc(var(--target-y) - 18%); transform: scale(1.2) rotate(5deg); opacity: 1; }
+      80% { left: var(--target-x); top: calc(var(--target-y) - 18%); transform: scale(1.2) rotate(0deg); opacity: 1; }
+      100% { left: 120%; top: 40%; transform: scale(0.4) rotate(-50deg); opacity: 0; }
+    }
+    .spike-animate {
+      animation: spike-leap 3.2s ease-in-out forwards;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 15s linear infinite;
+    }
+
+    /* Outer layout controls */
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 min-h-screen relative flex items-center justify-center p-2 sm:p-4 overflow-x-hidden selection:bg-pink-500 selection:text-white antialiased">
+  
+  <div id="root" class="w-full max-w-4xl mx-auto"></div>
+
+  <!-- Portable Game Logic Built Inside Portable Script -->
+  <script type="text/babel">
+    const { useState, useEffect, useRef, memo } = React;
+
+    // --- GAME DATABASE ---
+    const levelsData = [
+      {
+        id: 1,
+        name: "Alerte au Caniche",
+        subTitle: "Jardin chic de Miami",
+        description: "Un caniche royal d'une valeur inestimable a disparu de ce jardin de milliardaire. Inspectez la pelouse impeccable, les haies taillées et la fontaine. Ouvrez l'œil, les indices sont partout !",
+        trophyName: "Caniche Royal",
+        trophyDescription: "Un toutou tout de rose brossé, couronné de nœuds en soie. Il sent bon la lavande et le champagne !",
+        quote: "Allons-y Alonzo ! Ventura... Détective Privé pour animaux ! Quelqu'un a un chewing-gum ?",
+        bgType: "garden",
+        items: [
+          { id: "lvl1_epuisette", name: "Épuisette", x: 12, y: 72, width: 9, height: 9, rotation: -30, svgType: "epuisette", color: "#06b6d4" },
+          { id: "lvl1_slip", name: "Slip rose", x: 45, y: 18, width: 8, height: 6, rotation: 15, svgType: "slip", color: "#ec4899" },
+          { id: "lvl1_shampoing", name: "Shampoing", x: 82, y: 65, width: 4, height: 8, rotation: 0, svgType: "shampoing", color: "#3b82f6" },
+          { id: "lvl1_os", name: "Os en or", x: 68, y: 80, width: 8, height: 5, rotation: 45, svgType: "os", color: "#f59e0b" },
+          { id: "lvl1_perruque", name: "Perruque", x: 28, y: 40, width: 10, height: 7, rotation: -10, svgType: "perruque", color: "#facc15" }
+        ]
+      },
+      {
+        id: 2,
+        name: "Chaos au Bureau",
+        subTitle: "Bureau du directeur du Zoo",
+        description: "Le bureau du zoo est sans dessus dessous après le rapt d'une bête rare ! Fouillez les classeurs, les tasses renversées et les étagères encombrées de ce fonctionnaire suspect.",
+        trophyName: "Perroquet Pirate",
+        trophyDescription: "Un perroquet bavard équipé d'un cache-œil miniature. Il ne cesse de crier : 'Alrighty then !'",
+        quote: "C'est re-mar-quable ! Tout ce remue-ménage pour un vulgaire petit oiseau de joie. Oh, joli toutou !",
+        bgType: "zoo_office",
+        items: [
+          { id: "lvl2_cle", name: "Clé secrète", x: 88, y: 15, width: 6, height: 6, rotation: 90, svgType: "cle", color: "#eab308" },
+          { id: "lvl2_cigare", name: "Cigar", x: 34, y: 56, width: 7, height: 3, rotation: -15, svgType: "cigare", color: "#78350f" },
+          { id: "lvl2_badge", name: "Badge", x: 15, y: 42, width: 5, height: 5, rotation: 10, svgType: "badge", color: "#e2e8f0" },
+          { id: "lvl2_tasse", name: "Tasse renversée", x: 62, y: 68, width: 7, height: 7, rotation: 110, svgType: "tasse", color: "#ef4444" },
+          { id: "lvl2_facture", name: "Fausse facture", x: 50, y: 80, width: 8, height: 8, rotation: -25, svgType: "facture", color: "#f1f5f9" }
+        ]
+      },
+      {
+        id: 3,
+        name: "Panique au Motel",
+        subTitle: "Chambre miteuse 104",
+        description: "Une chambre bon marché qui sent l'Iguane et la pommade à cheveux. C'est ici que Spike le singe a été aperçu pour la dernière fois. Attention aux poils !",
+        trophyName: "Singe Spike",
+        trophyDescription: "Un macaque diaboliquement intelligent, fan de grattages de fesses et d'informatique !",
+        quote: "Si je ne suis pas de retour dans cinq minutes... attendez un peu plus longtemps ! Oh, une banane !",
+        bgType: "motel_room",
+        items: [
+          { id: "lvl3_banane", name: "Banane", x: 74, y: 75, width: 7, height: 5, rotation: 35, svgType: "banane", color: "#eab308" },
+          { id: "lvl3_loupe", name: "Loupe", x: 12, y: 60, width: 6, height: 6, rotation: -40, svgType: "loupe", color: "#64748b" },
+          { id: "lvl3_calecon", name: "Caleçon à cœurs", x: 47, y: 28, width: 9, height: 7, rotation: -5, svgType: "calecon", color: "#f43f5e" },
+          { id: "lvl3_carte", name: "Carte de Miami", x: 26, y: 15, width: 9, height: 8, rotation: 0, svgType: "carte", color: "#10b981" },
+          { id: "lvl3_sifflet", name: "Sifflet", x: 90, y: 50, width: 5, height: 5, rotation: 12, svgType: "sifflet", color: "#f43f5e" }
+        ]
+      },
+      {
+        id: 4,
+        name: "Le Yacht Suspect",
+        subTitle: "Cale sombre du navire",
+        description: "La cale humide de ce yacht cache bien plus que des cargaisons de luxe. Des bruits d'eau suspects résonnent... Dégotez les indices avant de finir avec les pieds dans l'eau.",
+        trophyName: "Bébé Requin",
+        trophyDescription: "Un tout petit squale souriant aux dents acérées comme des rasoirs. Ne lui donnez pas votre doigt.",
+        quote: "Mmmmm... Ça me plaît ! Une ambiance de cale mouillée pour un détective trempé de sueur. Saaaaans problème !",
+        bgType: "yacht_hold",
+        items: [
+          { id: "lvl4_bouee", name: "Bouée", x: 8, y: 35, width: 10, height: 10, rotation: 0, svgType: "bouee", color: "#f97316" },
+          { id: "lvl4_canne", name: "Canne à pêche", x: 85, y: 70, width: 5, height: 15, rotation: -60, svgType: "canne", color: "#a8a29e" },
+          { id: "lvl4_viande", name: "Viande crue", x: 42, y: 82, width: 8, height: 6, rotation: 15, svgType: "viande", color: "#ef4444" },
+          { id: "lvl4_lunettes", name: "Lunettes", x: 60, y: 22, width: 7, height: 4, rotation: 10, svgType: "lunettes", color: "#22c55e" },
+          { id: "lvl4_journal", name: "Journal intime", x: 30, y: 50, width: 7, height: 7, rotation: -20, svgType: "journal", color: "#a855f7" }
+        ]
+      },
+      {
+        id: 5,
+        name: "Les Coulisses du Stade",
+        subTitle: "Vestiaires des Dolphins",
+        description: "Le haut lieu du football de Miami, et le repaire présumé des kidnappeurs de la mascotte Flocon de Neige ! Scannez les casiers métalliques de fond en comble.",
+        trophyName: "Dauphin Flocon de Neige",
+        trophyDescription: "La mascotte sacrée des Dolphins, un dauphin joueur qui sait faire de magnifiques saltos en arrière !",
+        quote: "Alrighty then ! Flocon de Neige, me voilà ! Le coupable a laissé des traces... de poisson très fraîches !",
+        bgType: "locker_room",
+        items: [
+          { id: "lvl5_ballon", name: "Ballon dégonflé", x: 16, y: 80, width: 8, height: 6, rotation: 40, svgType: "ballon", color: "#ea580c" },
+          { id: "lvl5_gum", name: "Chewing-gum", x: 75, y: 12, width: 4, height: 4, rotation: 0, svgType: "gum", color: "#f472b6" },
+          { id: "lvl5_bague", name: "Bague", x: 88, y: 44, width: 5, height: 5, rotation: -15, svgType: "bague", color: "#fbbf24" },
+          { id: "lvl5_seau", name: "Seau de poissons", x: 35, y: 65, width: 7, height: 9, rotation: 10, svgType: "seau", color: "#64748b" },
+          { id: "lvl5_megaphone", name: "Mégaphone", x: 58, y: 35, width: 8, height: 7, rotation: -25, svgType: "megaphone", color: "#ef4444" }
+        ]
+      },
+      {
+        id: 6,
+        name: "Le Laboratoire Secret",
+        subTitle: "Complexe technologique obscur",
+        description: "Où des expériences peu catholiques sont menées sur des bêtes innocentes. Déjouez la haute technologie et délogez le furet cyber-amélioré !",
+        trophyName: "Furet Cybernétique",
+        trophyDescription: "Un furet ultra-rapide greffé d'implants bleus fluorescents. Il calcule à la vitesse de l'éclair !",
+        quote: "Ça fait beaucoup de loupiotes pour un mec qui porte des caleçons thermiques. On passe aux choses sérieuses !",
+        bgType: "tech_lab",
+        items: [
+          { id: "lvl6_serum", name: "Fiole de sérum", x: 68, y: 48, width: 5, height: 8, rotation: 0, svgType: "serum", color: "#06b6d4" },
+          { id: "lvl6_carte_mag", name: "Carte magnétique", x: 12, y: 24, width: 7, height: 5, rotation: -45, svgType: "carte_mag", color: "#10b981" },
+          { id: "lvl6_nocturne", name: "Lunettes de nuit", x: 45, y: 78, width: 8, height: 5, rotation: 15, svgType: "nocturne", color: "#22c55e" },
+          { id: "lvl6_tournevis", name: "Tournevis", x: 28, y: 56, width: 8, height: 3, rotation: 120, svgType: "tournevis", color: "#ea580c" },
+          { id: "lvl6_souris", name: "Souris mécanique", x: 88, y: 82, width: 6, height: 5, rotation: -75, svgType: "souris", color: "#64748b" }
+        ]
+      },
+      {
+        id: 7,
+        name: "Le Manoir du Collectionneur",
+        subTitle: "Salon d'art de milliardaire",
+        description: "L'ultime demeure d'un collectionneur d'animaux rares véreux. Les salons de marbre sous surveillance cachent le trésor final. Ne laissez rien passer !",
+        trophyName: "Lionceau Blanc",
+        trophyDescription: "Un bébé roi des animaux d'un pelage blanc neige immaculé. Ses yeux d'azur vous disent merci !",
+        quote: "Fin de partie, imbéciles ! Capitaine de bateau de plaisance, zoo foireux... Le détective Ace Ventura a résolu l'énigme !",
+        bgType: "art_salon",
+        items: [
+          { id: "lvl7_couronne", name: "Couronne", x: 50, y: 15, width: 10, height: 7, rotation: 10, svgType: "couronne", color: "#fbbf24" },
+          { id: "lvl7_flechette", name: "Fléchette", x: 18, y: 42, width: 6, height: 4, rotation: -35, svgType: "flechette", color: "#ef4444" },
+          { id: "lvl7_monocle", name: "Monocle", x: 80, y: 30, width: 5, height: 5, rotation: 0, svgType: "monocle", color: "#fbbf24" },
+          { id: "lvl7_camera", name: "Caméra", x: 12, y: 80, width: 8, height: 8, rotation: 20, svgType: "camera", color: "#000000" },
+          { id: "lvl7_contrat", name: "Contrat illégal", x: 65, y: 68, width: 7, height: 8, rotation: -12, svgType: "contrat", color: "#f8fafc" }
+        ]
+      }
+    ];
+
+    const LEVEL_DECORATIONS = {
+      1: [
+        { id: "dec1_1", name: "Pot de fleurs royal", type: "vase", x: 12, y: 72, width: 11, height: 12, color: "#d97706", coversItemId: "lvl1_epuisette" },
+        { id: "dec1_2", name: "Buisson touffu", type: "bush", x: 28, y: 40, width: 14, height: 11, color: "#16a34a", coversItemId: "lvl1_perruque" }
+      ],
+      2: [
+        { id: "dec2_1", name: "Pile de dossiers", type: "paper", x: 50, y: 80, width: 12, height: 12, color: "#e2e8f0", coversItemId: "lvl2_facture" },
+        { id: "dec2_2", name: "Boîte à emporter", type: "pizza", x: 34, y: 56, width: 11, height: 10, color: "#f8fafc", coversItemId: "lvl2_cigare" }
+      ],
+      3: [
+        { id: "dec3_1", name: "Coussin de lit", type: "cushion", x: 47, y: 28, width: 13, height: 12, color: "#facc15", coversItemId: "lvl3_calecon" },
+        { id: "dec3_2", name: "Oreiller jaune", type: "cushion", x: 74, y: 75, width: 12, height: 11, color: "#e3a857", coversItemId: "lvl3_banane" }
+      ],
+      4: [
+        { id: "dec4_1", name: "Bâche de cargaison", type: "tarp", x: 30, y: 50, width: 12, height: 12, color: "#1d4ed8", coversItemId: "lvl4_journal" },
+        { id: "dec4_2", name: "Sac de marin", type: "duffel", x: 42, y: 82, width: 13, height: 11, color: "#b91c1c", coversItemId: "lvl4_viande" }
+      ],
+      5: [
+        { id: "dec5_1", name: "Maillot froissé", type: "jersey", x: 16, y: 80, width: 12, height: 12, color: "#0d9488", coversItemId: "lvl5_ballon" },
+        { id: "dec5_2", name: "Sac de sport", type: "duffel", x: 35, y: 65, width: 12, height: 11, color: "#475569", coversItemId: "lvl5_seau" }
+      ],
+      6: [
+        { id: "dec6_1", name: "Panneau de verre", type: "painting", x: 68, y: 48, width: 11, height: 11, color: "#334155", coversItemId: "lvl6_serum" },
+        { id: "dec6_2", name: "Tas de câbles", type: "cables", x: 88, y: 82, width: 12, height: 11, color: "#475569", coversItemId: "lvl6_souris" }
+      ],
+      7: [
+        { id: "dec7_1", name: "Tableau de collectionneur", type: "painting", x: 65, y: 68, width: 13, height: 12, color: "#a16207", coversItemId: "lvl7_contrat" },
+        { id: "dec7_2", name: "Rideau de velours", type: "curtain", x: 12, y: 80, width: 13, height: 13, color: "#b91c1c", coversItemId: "lvl7_camera" }
+      ]
+    };
+
+    // --- GENERIC ICON WRAPPER & REUSABLE SVGS ---
+    const LucideIconMap = ({ name, className = "w-5 h-5", size = 20, fill = "none" }) => {
+      return <LucideIcon name={name} className={className} size={size} fill={fill} />;
+    };
+
+    const SvgDefs = () => (
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fbbf24" />
+          <stop offset="50%" stopColor="#f59e0b" />
+          <stop offset="100%" stopColor="#b45309" />
+        </linearGradient>
+        <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#f8fafc" />
+          <stop offset="50%" stopColor="#cbd5e1" />
+          <stop offset="100%" stopColor="#475569" />
+        </linearGradient>
+        <linearGradient id="meatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#f87171" />
+          <stop offset="100%" stopColor="#991b1b" />
+        </linearGradient>
+        <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.8" />
+          <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.2" />
+          <stop offset="100%" stopColor="#0284c7" stopOpacity="0.5" />
+        </linearGradient>
+        <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#f472b6" />
+          <stop offset="100%" stopColor="#db2777" />
+        </linearGradient>
+      </defs>
+    );
+
+    // Optimized Compact Graphics Engine
+    const ItemSvgComponent = ({ type, color = "#ef4444", className = "w-full h-full" }) => {
+      return (
+        <svg viewBox="0 0 100 100" className={className}>
+          <SvgDefs />
+          {(() => {
+            switch (type) {
+              case "epuisette":
+                return (
+                  <g>
+                    <line x1="15" y1="85" x2="45" y2="55" stroke="url(#silverGrad)" strokeWidth="7" strokeLinecap="round" />
+                    <circle cx="60" cy="40" r="20" fill="url(#glassGrad)" stroke="#0f172a" strokeWidth="4" />
+                    <path d="M44,28 Q60,65 76,28 M40,40 Q60,65 80,40 M60,20 V60" stroke="#0f172a" strokeWidth="1.5" strokeDasharray="3 3" fill="none" />
+                  </g>
+                );
+              case "slip":
+                return (
+                  <path d="M10,32 L90,32 L78,55 Q50,85 22,55 Z" fill="url(#pinkGrad)" stroke="#0f172a" strokeWidth="5" strokeLinejoin="round" />
+                );
+              case "shampoing":
+                return (
+                  <g>
+                    <rect x="25" y="30" width="50" height="52" rx="12" fill={color} stroke="#0f172a" strokeWidth="5" />
+                    <rect x="42" y="16" width="16" height="14" rx="3" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="4" />
+                    <circle cx="50" cy="56" r="14" fill="#ffffff" stroke="#0f172a" strokeWidth="2.5" />
+                  </g>
+                );
+              case "os":
+                return (
+                  <path d="M25,40 C15,22 8,50 24,50 C8,50 15,78 25,60 L75,60 C85,78 92,50 76,50 C92,50 85,22 75,40 Z" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "perruque":
+                return (
+                  <path d="M15,68 Q6,42 28,26 Q45,2 72,16 Q94,28 85,62 Q78,78 50,78 Q22,78 15,68 Z" fill="#1e293b" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "cle":
+                return (
+                  <g>
+                    <circle cx="30" cy="50" r="18" fill="none" stroke="url(#goldGrad)" strokeWidth="5" />
+                    <rect x="45" y="44" width="38" height="12" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="4" />
+                    <rect x="65" y="56" width="8" height="12" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="3" />
+                    <rect x="75" y="56" width="8" height="12" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="3" />
+                  </g>
+                );
+              case "cigare":
+                return (
+                  <g>
+                    <rect x="15" y="40" width="60" height="20" rx="2" fill="#78350f" stroke="#0f172a" strokeWidth="5" />
+                    <rect x="63" y="40" width="12" height="20" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="2" />
+                    <ellipse cx="16" cy="50" rx="3" ry="9" fill="#ea580c" />
+                  </g>
+                );
+              case "badge":
+                return (
+                  <g>
+                    <path d="M50,12 L82,24 L76,66 L50,92 L24,66 L18,24 Z" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="5" />
+                    <circle cx="50" cy="48" r="16" fill="#fef08a" stroke="#0f172a" strokeWidth="2" />
+                  </g>
+                );
+              case "tasse":
+                return (
+                  <g>
+                    <rect x="25" y="30" width="45" height="50" rx="6" fill={color} stroke="#0f172a" strokeWidth="5" />
+                    <path d="M70,42 Q86,42 86,55 Q86,68 70,68" fill="none" stroke="#0f172a" strokeWidth="5" />
+                    <ellipse cx="48" cy="30" rx="22" ry="6" fill="#451a03" stroke="#0f172a" strokeWidth="2.5" />
+                  </g>
+                );
+              case "facture":
+                return (
+                  <g>
+                    <rect x="18" y="14" width="64" height="72" rx="4" fill="#fafafa" stroke="#0f172a" strokeWidth="5" />
+                    <line x1="28" y1="28" x2="72" y2="28" stroke="#ef4444" strokeWidth="4" />
+                    <line x1="28" y1="42" x2="64" y2="42" stroke="#0f172a" strokeWidth="2.5" />
+                    <line x1="28" y1="54" x2="72" y2="54" stroke="#0f172a" strokeWidth="2.5" />
+                  </g>
+                );
+              case "banane":
+                return (
+                  <path d="M15,25 Q55,20 80,68 Q55,48 24,62 C18,52 14,36 15,25 Z" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "loupe":
+                return (
+                  <g>
+                    <circle cx="40" cy="40" r="24" fill="url(#glassGrad)" stroke="#0f172a" strokeWidth="5" />
+                    <line x1="57" y1="57" x2="92" y2="92" stroke="#78350f" strokeWidth="10" strokeLinecap="round" />
+                    <line x1="57" y1="57" x2="92" y2="92" stroke="#0f172a" strokeWidth="5" strokeLinecap="round" />
+                  </g>
+                );
+              case "calecon":
+                return (
+                  <g>
+                    <path d="M10,25 L90,25 L84,76 L55,76 L50,56 L45,76 L16,76 Z" fill="#ffffff" stroke="#0f172a" strokeWidth="5" strokeLinejoin="round" />
+                    <path d="M25,46 Q25,38 31,41 Q37,38 37,46 Q37,53 31,58 Q25,53 25,46 Z" fill={color} />
+                  </g>
+                );
+              case "carte":
+                return (
+                  <g>
+                    <rect x="15" y="15" width="70" height="70" fill="#fef08a" stroke="#0f172a" strokeWidth="5" />
+                    <path d="M15,50 Q35,42 50,62 T85,38" stroke="#0284c7" strokeWidth="6" fill="none" />
+                    <circle cx="68" cy="45" r="5" fill="#ef4444" />
+                  </g>
+                );
+              case "sifflet":
+                return (
+                  <path d="M15,40 L60,40 C75,40 86,50 86,65 C86,80 70,80 55,80 L15,80 Z" fill="url(#silverGrad)" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "bouee":
+                return (
+                  <g>
+                    <circle cx="50" cy="50" r="34" fill="#ffffff" stroke="#0f172a" strokeWidth="5" />
+                    <circle cx="50" cy="50" r="16" fill="#155e75" stroke="#0f172a" strokeWidth="4" />
+                    <path d="M50,16 L50,32 M50,68 L50,84 M16,50 L32,50 M68,50 L84,50" stroke={color} strokeWidth="12" />
+                  </g>
+                );
+              case "canne":
+                return (
+                  <line x1="15" y1="85" x2="85" y2="15" stroke="url(#silverGrad)" strokeWidth="6" strokeLinecap="round" />
+                );
+              case "viande":
+                return (
+                  <g>
+                    <path d="M22,50 Q10,22 45,26 Q86,16 80,56 Q74,86 45,76 Q14,80 22,50 Z" fill="url(#meatGrad)" stroke="#0f172a" strokeWidth="5" />
+                    <ellipse cx="50" cy="48" rx="8" ry="12" fill="#ffffff" stroke="#0f172a" strokeWidth="2.5" />
+                  </g>
+                );
+              case "lunettes":
+                return (
+                  <g>
+                    <ellipse cx="27" cy="48" rx="15" ry="11" fill="url(#glassGrad)" />
+                    <ellipse cx="73" cy="48" rx="15" ry="11" fill="url(#glassGrad)" />
+                    <path d="M42,48 H58" stroke="#0f172a" strokeWidth="5" />
+                  </g>
+                );
+              case "journal":
+                return (
+                  <g>
+                    <rect x="20" y="14" width="56" height="72" rx="4" fill="#dc2626" stroke="#0f172a" strokeWidth="5" />
+                    <path d="M76,24 L86,24 L86,76 L76,76 Z" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="2.5" />
+                  </g>
+                );
+              case "ballon":
+                return (
+                  <path d="M15,50 Q40,15 85,45 Q65,85 15,50 Z" fill="#f8fafc" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "gum":
+                return (
+                  <path d="M25,50 Q14,32 35,30 Q50,14 65,30 Q86,34 76,55 Q86,70 65,76 Q45,86 30,70 Q14,70 25,50 Z" fill="url(#pinkGrad)" stroke="#0f172a" strokeWidth="4" />
+                );
+              case "bague":
+                return (
+                  <g>
+                    <circle cx="50" cy="62" r="20" stroke="url(#goldGrad)" strokeWidth="6" fill="none" />
+                    <polygon points="50,20 66,32 50,45 34,32" fill="#22d3ee" stroke="#0f172a" strokeWidth="4" />
+                  </g>
+                );
+              case "seau":
+                return (
+                  <path d="M20,32 L80,32 L70,88 L30,88 Z" fill="url(#silverGrad)" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "megaphone":
+                return (
+                  <path d="M44,45 L85,24 L85,76 L44,55 Z" fill="#ef4444" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "serum":
+                return (
+                  <path d="M42,20 L58,20 L82,76 L18,76 Z" fill="url(#glassGrad)" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "carte_mag":
+                return (
+                  <rect x="15" y="25" width="70" height="50" rx="5" fill="#0f172a" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "nocturne":
+                return (
+                  <rect x="12" y="38" width="76" height="24" rx="12" fill="#475569" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "tournevis":
+                return (
+                  <g>
+                    <rect x="15" y="42" width="35" height="16" rx="3" fill="#ea580c" stroke="#0f172a" strokeWidth="4" />
+                    <rect x="50" y="46" width="30" height="8" fill="url(#silverGrad)" stroke="#0f172a" strokeWidth="2.5" />
+                  </g>
+                );
+              case "souris":
+                return (
+                  <path d="M20,65 Q35,30 70,38 Q85,44 80,65 Q75,76 50,76 Z" fill="url(#silverGrad)" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "couronne":
+                return (
+                  <path d="M12,74 L18,34 L38,54 L50,24 L62,54 L82,34 L88,74 Z" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="5" strokeLinejoin="round" />
+                );
+              case "flechette":
+                return (
+                  <line x1="15" y1="85" x2="70" y2="30" stroke="url(#goldGrad)" strokeWidth="5" />
+                );
+              case "monocle":
+                return (
+                  <circle cx="45" cy="45" r="22" stroke="url(#goldGrad)" strokeWidth="5" fill="url(#glassGrad)" />
+                );
+              case "camera":
+                return (
+                  <rect x="15" y="25" width="70" height="50" rx="6" fill="#1e293b" stroke="#0f172a" strokeWidth="5" />
+                );
+              case "contrat":
+                return (
+                  <rect x="20" y="12" width="60" height="76" rx="4" fill="#f8fafc" stroke="#0f172a" strokeWidth="5" />
+                );
+              default:
+                return (
+                  <g>
+                    <circle cx="50" cy="50" r="35" fill="none" stroke="#fff" strokeWidth="4" />
+                    <text x="50" y="60" fill="#fff" fontSize="26" textAnchor="middle">?</text>
+                  </g>
+                );
+            }
+          })()}
+        </svg>
+      );
+    };
+
+    const TrophySvgComponent = ({ name, className = "w-40 h-40" }) => {
+      return (
+        <svg viewBox="0 0 100 100" className={className}>
+          <SvgDefs />
+          {(() => {
+            switch (name) {
+              case "Caniche Royal":
+                return (
+                  <g>
+                    <circle cx="50" cy="50" r="26" fill="url(#pinkGrad)" stroke="#0f172a" strokeWidth="4" />
+                    <ellipse cx="50" cy="24" rx="18" ry="12" fill="#f472b6" stroke="#0f172a" strokeWidth="3.5" />
+                  </g>
+                );
+              case "Perroquet Pirate":
+                return (
+                  <g>
+                    <circle cx="50" cy="50" r="26" fill="#ef4444" stroke="#0f172a" strokeWidth="4" />
+                    <circle cx="44" cy="38" r="8" fill="#ffffff" stroke="#0f172a" strokeWidth="2" />
+                  </g>
+                );
+              case "Singe Spike":
+                return (
+                  <g>
+                    <circle cx="50" cy="50" r="28" fill="#78350f" stroke="#0f172a" strokeWidth="4" />
+                    <circle cx="18" cy="48" r="10" fill="#78350f" stroke="#0f172a" strokeWidth="3.5" />
+                    <circle cx="82" cy="48" r="10" fill="#78350f" stroke="#0f172a" strokeWidth="3.5" />
+                  </g>
+                );
+              case "Bébé Requin":
+                return (
+                  <g>
+                    <path d="M22,70 Q4,50 30,30 Q54,12 82,34 Q96,44 85,62 C68,82 40,82 22,70 Z" fill="#0891b2" stroke="#0f172a" strokeWidth="4" />
+                  </g>
+                );
+              case "Dauphin Flocon de Neige":
+                return (
+                  <g>
+                    <path d="M12,65 Q30,15 70,25 Q92,30 85,45 Q75,40 64,52 Z" fill="#38bdf8" stroke="#0f172a" strokeWidth="4" />
+                  </g>
+                );
+              case "Furet Cybernétique":
+                return (
+                  <g>
+                    <circle cx="50" cy="50" r="25" fill="url(#goldGrad)" stroke="#0f172a" strokeWidth="4" />
+                    <rect x="25" y="40" width="50" height="15" rx="4" fill="#475569" stroke="#0f172a" strokeWidth="2.5" />
+                  </g>
+                );
+              case "Lionceau Blanc":
+                return (
+                  <g>
+                    <circle cx="50" cy="52" r="22" fill="#f8fafc" stroke="#0f172a" strokeWidth="4" />
+                    <circle cx="28" cy="34" r="11" fill="#e2e8f0" stroke="#0f172a" strokeWidth="2.5" />
+                    <circle cx="72" cy="34" r="11" fill="#e2e8f0" stroke="#0f172a" strokeWidth="2.5" />
+                  </g>
+                );
+              default:
+                return <circle cx="50" cy="50" r="30" fill="url(#goldGrad)" />;
+            }
+          })()}
+        </svg>
+      );
+    };
+
+    const LevelBackgroundComponent = ({ type }) => {
+      switch (type) {
+        case "garden":
+          return (
+            <div className="absolute inset-0 bg-gradient-to-b from-sky-400 via-teal-300 to-emerald-200 overflow-hidden select-none pointer-events-none">
+              <div className="absolute bottom-0 w-full h-1/3 bg-emerald-700 opacity-90 border-t-2 border-emerald-950" />
+              <div className="absolute left-[15%] bottom-[15%] w-10 h-28 bg-stone-300 border-2 border-stone-800 rounded shadow-lg" />
+            </div>
+          );
+        case "zoo_office":
+          return (
+            <div className="absolute inset-0 bg-gradient-to-b from-amber-100 via-orange-50 to-orange-100/80 overflow-hidden select-none pointer-events-none">
+              <div className="absolute right-[5%] top-[10%] w-24 h-[60%] bg-amber-900 border-2 border-slate-900 flex flex-col justify-around p-1 shadow-2xl" />
+              <div className="absolute left-[15%] bottom-0 w-[70%] h-[28%] bg-amber-950 border-t-4 border-slate-900 rounded-t-lg" />
+            </div>
+          );
+        case "motel_room":
+          return (
+            <div className="absolute inset-0 bg-gradient-to-b from-purple-950 to-indigo-950 overflow-hidden select-none pointer-events-none">
+              <div className="absolute left-[8%] bottom-0 w-[55%] h-[25%] bg-amber-950 border-t-4 border-slate-900 rounded-tr-md shadow-xl" />
+              <div className="absolute top-6 left-[30%] w-40 h-8 border border-pink-500 bg-pink-500/10 rounded-md flex items-center justify-center">
+                <span className="text-[9px] text-pink-400 font-bold font-mono tracking-widest">MOTEL 104</span>
+              </div>
+            </div>
+          );
+        case "yacht_hold":
+          return (
+            <div className="absolute inset-0 bg-stone-950 overflow-hidden select-none pointer-events-none">
+              <div className="absolute bottom-0 w-full h-[15%] bg-gradient-to-t from-cyan-950 to-transparent border-t border-cyan-800/60 animate-pulse" />
+              <div className="absolute left-[12%] top-0 h-[80%] w-6 bg-zinc-805 border-r border-slate-900" />
+            </div>
+          );
+        case "locker_room":
+          return (
+            <div className="absolute inset-0 bg-gradient-to-b from-slate-200 to-slate-400 overflow-hidden select-none pointer-events-none">
+              <div className="absolute inset-x-[15%] top-[10%] h-[55%] flex justify-around">
+                {[11, 44, 88].map((num) => (
+                  <div key={num} className="w-12 h-full bg-slate-500 border-2 border-slate-950 rounded-t flex flex-col justify-between p-1">
+                    <span className="text-[7px] text-slate-800 bg-slate-200 px-0.5 rounded mx-auto">{num}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        case "tech_lab":
+          return (
+            <div className="absolute inset-0 bg-slate-950 overflow-hidden select-none pointer-events-none">
+              <div className="absolute left-6 top-[15%] w-24 h-[65%] bg-slate-900 border-2 border-slate-900 rounded p-1 flex flex-col justify-between" />
+              <div className="absolute right-6 top-[18%] w-12 h-[55%] bg-cyan-950/20 border-2 border-slate-900 rounded-full" />
+            </div>
+          );
+        case "art_salon":
+          return (
+            <div className="absolute inset-0 bg-stone-100 overflow-hidden select-none pointer-events-none">
+              <div className="absolute inset-x-0 top-0 h-[65%] bg-gradient-to-b from-red-900 to-rose-950 border-b border-amber-800" />
+              <div className="absolute left-[44%] bottom-[4%] w-16 h-24 bg-stone-300 border-2 border-stone-800 rounded shadow-md" />
+            </div>
+          );
+        default:
+          return <div className="absolute inset-0 bg-slate-950" />;
+      }
+    };
+
+    const PedestalSvgComponent = ({ styleType, className = "w-full h-full" }) => {
+      return (
+        <svg viewBox="0 0 100 80" className={className}>
+          <path d="M 10 25 L 90 25 L 80 35 L 20 35 Z" fill={styleType === 'gold' ? '#fbbf24' : styleType === 'neon' ? '#0f172a' : '#502005'} stroke="#0f172a" strokeWidth="4" />
+          <path d="M 23 35 L 77 35 L 72 70 L 28 70 Z" fill={styleType === 'neon' ? '#1e1b4b' : '#321402'} stroke="#0f172a" strokeWidth="4" />
+          <path d="M 18 70 L 82 70 L 88 80 L 12 80 Z" fill={styleType === 'gold' ? '#fbbf24' : '#0b0f19'} stroke="#0f172a" strokeWidth="4" />
+        </svg>
+      );
+    };
+
+    const PedestalSvg = memo(PedestalSvgComponent);
+    const ItemSvg = memo(ItemSvgComponent);
+    const TrophySvg = memo(TrophySvgComponent);
+    const LevelBackground = memo(LevelBackgroundComponent);
+
+    // Optimized Clean Cover SVGs
+    const DecorSvgComponent = ({ type, color = "#16a34a", className = "w-full h-full" }) => {
+      switch (type) {
+        case "bush":
+          return (
+            <svg viewBox="0 0 100 100" className={className}>
+              <path d="M20,70 Q10,40 35,32 Q50,10 65,32 Q90,40 80,70 Q50,85 20,70 Z" fill={color} stroke="#042f1a" strokeWidth="5.5" />
+            </svg>
+          );
+        case "vase":
+          return (
+            <svg viewBox="0 0 100 100" className={className}>
+              <ellipse cx="50" cy="18" rx="26" ry="7" fill={color} stroke="#451a03" strokeWidth="5" />
+              <path d="M24,18 L32,65 Q50,94 68,65 L76,18 Z" fill={color} stroke="#451a03" strokeWidth="5" strokeLinejoin="round" />
+            </svg>
+          );
+        case "paper":
+          return (
+            <svg viewBox="0 0 100 100" className={className}>
+              <rect x="15" y="15" width="70" height="70" rx="3" fill="#f8fafc" stroke="#334155" strokeWidth="5" />
+              <line x1="26" y1="35" x2="74" y2="35" stroke="#94a3b8" strokeWidth="4" />
+              <line x1="26" y1="50" x2="64" y2="50" stroke="#94a3b8" strokeWidth="4" />
+            </svg>
+          );
+        default:
+          return (
+            <svg viewBox="0 0 100 100" className={className}>
+              <rect x="12" y="12" width="76" height="76" rx="10" fill={color} stroke="#0f172a" strokeWidth="5" />
+            </svg>
+          );
+      }
+    };
+    const DecorSvg = memo(DecorSvgComponent);
+
+    // --- MAIN GAME APPLICATION COMPONENT ---
+    function App() {
+      const [gameState, setGameState] = useState('intro'); // intro, playing, level_complete, all_completed
+      const [currentLevelIdx, setCurrentLevelIdx] = useState(0);
+      const [foundItemIds, setFoundItemIds] = useState([]);
+      const [wrongClicks, setWrongClicks] = useState(0);
+      const [hintsUsed, setHintsUsed] = useState(0);
+      const [secondsElapsed, setSecondsElapsed] = useState(0);
+      const [totalScore, setTotalScore] = useState(0);
+      const [isMutedState, setIsMutedState] = useState(false);
+
+      // Metagame assets
+      const [showTrophyShelf, setShowTrophyShelf] = useState(false);
+      const [zoomedTrophyIndex, setZoomedTrophyIndex] = useState(null);
+      const [pedestalStyle, setPedestalStyle] = useState('gold'); // gold, neon, mahogany, glass
+
+      // Interactive states
+      const [revealedDecorIds, setRevealedDecorIds] = useState([]);
+      const [swipedDecorDirections, setSwipedDecorDirections] = useState({});
+      const [spamThreatLevel, setSpamThreatLevel] = useState(0);
+      const [missClicks, setMissClicks] = useState([]);
+      const [shockwaves, setShockwaves] = useState([]);
+      const [particles, setParticles] = useState([]);
+      const [wigglingDecorId, setWigglingDecorId] = useState(null);
+      const [monkeyHint, setMonkeyHint] = useState(null);
+      const [floatingTexts, setFloatingTexts] = useState([]);
+
+      // Transition effects
+      const [transitionState, setTransitionState] = useState(null); // 'closing', 'opening', null
+
+      const currentLevel = levelsData[currentLevelIdx];
+      const itemsList = currentLevel ? currentLevel.items : [];
+      const decorList = currentLevel ? (LEVEL_DECORATIONS[currentLevel.id] || []) : [];
+
+      // Unified Timer
+      useEffect(() => {
+        let interval = null;
+        if (gameState === 'playing') {
+          interval = setInterval(() => {
+            setSecondsElapsed((prev) => prev + 1);
+          }, 1000);
+        }
+        return () => clearInterval(interval);
+      }, [gameState]);
+
+      // Mute management
+      const toggleMute = () => {
+        isMuted = !isMuted;
+        setIsMutedState(isMuted);
+      };
+
+      // Screen wiping machine
+      const triggerWipeTransition = (targetState, nextLevelIdx = null) => {
+        playSound('swipe');
+        setTransitionState('closing');
+        setTimeout(() => {
+          setGameState(targetState);
+          if (nextLevelIdx !== null) {
+            setCurrentLevelIdx(nextLevelIdx);
+            setFoundItemIds([]);
+            setRevealedDecorIds([]);
+            setSwipedDecorDirections({});
+            setMonkeyHint(null);
+          }
+          setTransitionState('opening');
+          setTimeout(() => {
+            setTransitionState(null);
+          }, 600);
+        }, 550);
+      };
+
+      const handleStartGame = () => {
+        setSecondsElapsed(0);
+        setWrongClicks(0);
+        setHintsUsed(0);
+        setTotalScore(0);
+        triggerWipeTransition('playing', 0);
+      };
+
+      // Item matching engine
+      const handleItemClick = (item, e) => {
+        e.stopPropagation();
+        if (foundItemIds.includes(item.id)) return;
+
+        // Ensure parent decor is revealed first
+        const blockingDecor = decorList.find(d => d.coversItemId === item.id);
+        if (blockingDecor && !revealedDecorIds.includes(blockingDecor.id)) {
+          triggerDecorWiggling(blockingDecor.id);
+          return;
+        }
+
+        playSound('success');
+        const newFound = [...foundItemIds, item.id];
+        setFoundItemIds(newFound);
+        setSpamThreatLevel(0);
+
+        // Score formulation
+        const itemPoints = 250;
+        setTotalScore((prev) => prev + itemPoints);
+
+        // Spawn interactive visual bursts
+        const rect = e.target.getBoundingClientRect();
+        const absoluteX = rect.left + rect.width / 2;
+        const absoluteY = rect.top + rect.height / 2;
+        spawnExplorationParticles(item.x, item.y, item.color);
+        spawnAlertFlashMessage(`+${itemPoints} pts`, item.x, item.y);
+
+        if (newFound.length === itemsList.length) {
+          setTimeout(() => {
+            playSound('win');
+            triggerWipeTransition('level_complete');
+          }, 800);
+        }
+      };
+
+      const triggerDecorWiggling = (decorId) => {
+        playSound('error');
+        setWigglingDecorId(decorId);
+        setTimeout(() => setWigglingDecorId(null), 500);
+      };
+
+      // Obstacle clearing mechanism
+      const handleDecorClick = (decor, e) => {
+        e.stopPropagation();
+        if (revealedDecorIds.includes(decor.id)) return;
+
+        playSound('swipe');
+        setRevealedDecorIds([...revealedDecorIds, decor.id]);
+        
+        // Random swipe exit direction logic
+        const sideOptions = [{ x: -140, y: -40 }, { x: 140, y: -40 }, { x: 0, y: -150 }];
+        const chosen = sideOptions[Math.floor(Math.random() * sideOptions.length)];
+        setSwipedDecorDirections({
+          ...swipedDecorDirections,
+          [decor.id]: chosen
+        });
+        spawnExplorationParticles(decor.x, decor.y, decor.color || "#16a34a");
+      };
+
+      // Miss tap detection to prevent raw clicking spam
+      const handlePlaygroundMiss = (e) => {
+        const bounds = e.currentTarget.getBoundingClientRect();
+        const clickX = ((e.clientX - bounds.left) / bounds.width) * 100;
+        const clickY = ((e.clientY - bounds.top) / bounds.height) * 100;
+
+        playSound('error');
+        setWrongClicks((prev) => prev + 1);
+        setSpamThreatLevel((prev) => prev + 1.5);
+
+        // Deduct points
+        setTotalScore((prev) => Math.max(0, prev - 35));
+
+        // Spawn feedback Red Cross
+        const newMiss = { id: Date.now(), x: clickX, y: clickY };
+        setMissClicks((prev) => [...prev, newMiss]);
+        setTimeout(() => {
+          setMissClicks((prev) => prev.filter(m => m.id !== newMiss.id));
+        }, 800);
+
+        // Spawn seismic ripple if severe spamming
+        if (spamThreatLevel > 3.5) {
+          playSound('shockwave');
+          const newWave = { id: Date.now(), x: clickX, y: clickY };
+          setShockwaves((prev) => [...prev, newWave]);
+          setTimeout(() => {
+            setShockwaves((prev) => prev.filter(w => w.id !== newWave.id));
+          }, 1100);
+          setSpamThreatLevel(0);
+          spawnAlertFlashMessage("Du calme Détective !", clickX, clickY, "text-red-400 font-extrabold");
+        }
+      };
+
+      // Spike monkey navigation guide
+      const triggerSpikeMonkeyHint = () => {
+        if (monkeyHint) return;
+        
+        // Target next hidden item from list
+        const unfound = itemsList.find(it => !foundItemIds.includes(it.id));
+        if (!unfound) return;
+
+        playSound('hint');
+        setHintsUsed((prev) => prev + 1);
+        setTotalScore((prev) => Math.max(0, prev - 100));
+
+        setMonkeyHint({
+          id: Date.now(),
+          targetX: unfound.x,
+          targetY: unfound.y
+        });
+
+        setTimeout(() => {
+          setMonkeyHint(null);
+        }, 3600);
+      };
+
+      // Parabolic particle generation for pops
+      const spawnExplorationParticles = (srcX, srcY, color) => {
+        const list = [];
+        for (let i = 0; i < 15; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 15 + Math.random() * 25;
+          list.push({
+            id: `${Date.now()}-${i}`,
+            cx: srcX,
+            cy: srcY,
+            tx: srcX + Math.cos(angle) * distance,
+            ty: srcY + Math.sin(angle) * distance,
+            color,
+            speed: `${0.8 + Math.random() * 0.4}s`
+          });
+        }
+        setParticles((prev) => [...prev, ...list]);
+        setTimeout(() => {
+          setParticles((prev) => prev.filter(p => !list.includes(p)));
+        }, 1300);
+      };
+
+      const spawnAlertFlashMessage = (text, x, y, customStyle = "text-yellow-300 font-black") => {
+        const item = { id: Date.now() + Math.random(), text, x, y, style: customStyle };
+        setFloatingTexts((prev) => [...prev, item]);
+        setTimeout(() => {
+          setFloatingTexts((prev) => prev.filter(f => f.id !== item.id));
+        }, 1500);
+      };
+
+      return (
+        <div className="w-full relative bg-slate-900 border-4 border-slate-950 rounded-2xl shadow-2xl p-4 md:p-6 overflow-hidden">
+          
+          {/* Header Controls */}
+          <div className="flex justify-between items-center border-b border-slate-800 pb-3 mb-4">
+            <div className="flex items-center space-x-2">
+              <span className="text-xl">🕵️‍♂️</span>
+              <div>
+                <h1 className="text-base md:text-lg font-black tracking-tight text-white uppercase">Ace Ventura</h1>
+                <p className="text-[10px] text-zinc-400 font-mono">Miami Animal Detective</p>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-3">
+              <button 
+                onClick={() => setShowTrophyShelf(!showTrophyShelf)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all ${
+                  showTrophyShelf ? 'bg-amber-550 text-slate-950 glow-amber' : 'bg-slate-800 hover:bg-slate-700 text-amber-400'
+                }`}
+              >
+                <LucideIconMap name="Trophy" size={14} fill="currentColor" />
+                <span className="hidden sm:inline">Cabinet de Trophées</span>
+              </button>
+
+              <button 
+                onClick={toggleMute} 
+                className="p-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-zinc-300"
+                title="Sons On/Off"
+              >
+                <LucideIconMap name={isMutedState ? "VolumeX" : "Volume2"} size={16} />
+              </button>
+            </div>
+          </div>
+
+          {/* Trophy Cabinet Screen */}
+          {showTrophyShelf ? (
+            <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 min-h-[420px] flex flex-col justify-between">
+              <div>
+                <div className="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
+                  <h3 className="text-sm font-black text-amber-400 flex items-center space-x-2 uppercase">
+                    <LucideIconMap name="Sparkles" size={16} />
+                    <span>La Galerie des Trophées 3D</span>
+                  </h3>
+                  <button 
+                    onClick={() => setShowTrophyShelf(false)}
+                    className="text-xs text-white bg-red-650 hover:bg-red-700 px-2.5 py-1 rounded"
+                  >
+                    Fermer
+                  </button>
+                </div>
+
+                {/* Pedestal style customization toolbar */}
+                <div className="flex items-center space-x-2 bg-slate-900 p-2 rounded mb-4">
+                  <span className="text-[10px] text-zinc-400 font-mono">Style du piédestal:</span>
+                  {['gold', 'neon', 'mahogany', 'glass'].map((style) => (
+                    <button
+                      key={style}
+                      onClick={() => setPedestalStyle(style)}
+                      className={`text-[10px] font-bold px-2 py-1 rounded capitalize transition-all ${
+                        pedestalStyle === style ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-zinc-300 hover:bg-slate-755'
+                      }`}
+                    >
+                      {style}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-4 gap-3">
+                  {levelsData.map((lvl, index) => {
+                    const isUnlocked = index < currentLevelIdx || gameState === 'all_completed';
+                    const isZoomed = zoomedTrophyIndex === index;
+                    return (
+                      <div 
+                        key={lvl.id}
+                        onClick={() => isUnlocked && setZoomedTrophyIndex(isZoomed ? null : index)}
+                        className={`relative p-2 rounded-lg border flex flex-col items-center justify-end h-28 cursor-pointer transition-all ${
+                          isUnlocked ? 'bg-slate-900 border-slate-800 hover:scale-105' : 'bg-slate-950 border-slate-850 opacity-40'
+                        }`}
+                      >
+                        {isUnlocked ? (
+                          <div className={`w-full h-full flex flex-col justify-end transition-transform duration-500 ${isZoomed ? 'scale-125 rotate-6' : ''}`}>
+                            <div className="h-14 flex items-center justify-center">
+                              <TrophySvg name={lvl.trophyName} className="w-12 h-12" />
+                            </div>
+                            <div className="w-10 h-7 mx-auto mt-1">
+                              <PedestalSvg styleType={pedestalStyle} />
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="text-xl mb-4">🔒</div>
+                        )}
+                        <span className="text-[8px] font-black text-center text-zinc-400 mt-1 whitespace-nowrap overflow-hidden text-ellipsis w-full">
+                          {lvl.trophyName}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Detail visual display card */}
+                {zoomedTrophyIndex !== null && (
+                  <div className="bg-slate-900 border border-slate-800 p-3 rounded-lg mt-4 flex items-center space-x-3">
+                    <TrophySvg name={levelsData[zoomedTrophyIndex].trophyName} className="w-16 h-16 animate-pulse" />
+                    <div>
+                      <h4 className="text-xs font-black text-amber-400">{levelsData[zoomedTrophyIndex].trophyName}</h4>
+                      <p className="text-[10px] text-zinc-300 mt-0.5">{levelsData[zoomedTrophyIndex].trophyDescription}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="text-[10px] text-zinc-500 font-mono text-center border-t border-slate-800 pt-2 mt-4">
+                Débloquez de nouveaux trophées d'animaux en complétant les enquêtes !
+              </div>
+            </div>
+          ) : (
+            <div>
+              {/* --- GAME VIEWS --- */}
+
+              {/* View 1: Intro / Welcome Screen */}
+              {gameState === 'intro' && (
+                <div className="text-center py-8 px-4 flex flex-col justify-center items-center min-h-[400px]">
+                  <div className="relative mb-6">
+                    <div className="w-24 h-24 bg-gradient-to-tr from-amber-400 to-yellow-300 rounded-full flex items-center justify-center text-5xl shadow-2xl animate-bounce">
+                      🕵️‍♂️
+                    </div>
+                    <div className="absolute right-[-10px] top-[-5px] bg-pink-500 text-white text-[9px] font-mono px-2 py-0.5 rounded-full rotate-12 uppercase font-black tracking-widest">
+                      Ace Ventura!
+                    </div>
+                  </div>
+
+                  <h2 className="text-2xl md:text-3xl font-black text-white leading-none uppercase tracking-tight">
+                    Le Détective des Animaux
+                  </h2>
+                  <p className="text-xs text-yellow-300 font-mono tracking-widest uppercase mt-1">
+                    Miami Hidden Object Mystery
+                  </p>
+
+                  <p className="text-sm text-zinc-300 max-w-md mx-auto mt-4 px-2 leading-relaxed">
+                    Un mystérieux criminel a dérobé les animaux les plus précieux de Floride ! Incarnez Ace Ventura, fouillez les scènes, nettoyez les obstacles et sauvez nos compagnons.
+                  </p>
+
+                  <div className="bg-slate-950 p-4 border border-slate-800 rounded-xl max-w-sm w-full mt-6 text-left">
+                    <h3 className="text-xs font-bold text-zinc-300 uppercase mb-2 flex items-center space-x-1.5 border-b border-slate-900 pb-1.5">
+                      <LucideIconMap name="Award" size={14} className="text-amber-400" />
+                      <span>Règles du Bureau d'Ace</span>
+                    </h3>
+                    <ul className="text-[11px] text-zinc-300 space-y-1">
+                      <li>👉 <span className="text-white font-semibold">Tirez / Cliquez</span> sur les couvertures pour révéler les objets.</li>
+                      <li>🔎 Retrouvez les <span className="text-yellow-300 font-semibold">5 objets secrets</span> de la liste.</li>
+                      <li>⚠️ Évitez de cliquer à côté sous peine de pénalité de score !</li>
+                    </ul>
+                  </div>
+
+                  <button 
+                    onClick={handleStartGame}
+                    className="mt-8 px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 rounded-xl font-extrabold uppercase tracking-wider hover:from-amber-400 hover:to-yellow-300 transform active:scale-95 shadow-lg transition-all"
+                  >
+                    Commencer l'Aventure
+                  </button>
+                </div>
+              )}
+
+              {/* View 2: Main Playing Phase */}
+              {gameState === 'playing' && (
+                <div className="flex flex-col md:flex-row gap-4">
+                  
+                  {/* Left: Interactive Playground Canvas */}
+                  <div className="flex-1">
+                    <div className="flex justify-between items-center mb-2 bg-slate-950 p-2 rounded-lg border border-slate-800">
+                      <div className="flex items-center space-x-3">
+                        <span className="text-[10px] text-zinc-400 font-mono">ENQUÊTE {currentLevelIdx + 1}/7</span>
+                        <div className="flex items-center space-x-1 text-xs text-white">
+                          <LucideIconMap name="Clock" size={12} className="text-amber-400" />
+                          <span className="font-mono font-bold">
+                            {Math.floor(secondsElapsed / 60)}:{(secondsElapsed % 60).toString().padStart(2, '0')}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="text-right">
+                        <span className="text-[10px] text-zinc-400 font-mono">SCORE:</span>
+                        <span className="text-xs font-bold text-yellow-300 font-mono ml-1">{totalScore}</span>
+                      </div>
+                    </div>
+
+                    {/* Level Meta info */}
+                    <div className="mb-3">
+                      <h2 className="text-sm font-black text-white flex items-center space-x-1.5">
+                        <LucideIconMap name="MapPin" size={14} className="text-pink-500" />
+                        <span>{currentLevel.name}</span>
+                      </h2>
+                      <p className="text-[11px] text-zinc-400 italic">Lieu : {currentLevel.subTitle}</p>
+                    </div>
+
+                    {/* Main Interaction Screen */}
+                    <div 
+                      onClick={handlePlaygroundMiss}
+                      className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border-2 border-slate-950 shadow-2xl cursor-crosshair group select-none"
+                    >
+                      <LevelBackground type={currentLevel.bgType} />
+
+                      {/* Sparkly Ambient petals falling */}
+                      {Array.from({ length: 8 }).map((_, i) => (
+                        <div 
+                          key={i}
+                          className="absolute w-2 h-4 bg-pink-400/20 rounded-full petal-animate pointer-events-none"
+                          style={{
+                            '--delay': `${i * 1.8}s`,
+                            '--duration': `${4 + Math.random() * 4}s`,
+                            left: `${10 + i * 11}%`
+                          }}
+                        />
+                      ))}
+
+                      {/* Hidden Items Layer */}
+                      {itemsList.map((item) => {
+                        const isFound = foundItemIds.includes(item.id);
+                        return (
+                          <div
+                            key={item.id}
+                            onClick={(e) => handleItemClick(item, e)}
+                            className={`absolute transform -translate-x-1/2 -translate-y-1/2 transition-all p-1.5 rounded-lg border-2 border-transparent ${
+                              isFound ? 'opacity-30 pointer-events-none' : 'hover:border-yellow-400 hover:bg-yellow-400/20'
+                            }`}
+                            style={{
+                              left: `${item.x}%`,
+                              top: `${item.y}%`,
+                              width: `${item.width}%`,
+                              height: `${item.height}%`,
+                              transform: `translate(-50%, -50%) rotate(${item.rotation}deg)`,
+                              pointerEvents: isFound ? 'none' : 'auto'
+                            }}
+                          >
+                            <ItemSvg type={item.svgType} color={item.color} />
+                          </div>
+                        );
+                      })}
+
+                      {/* Blocking Covers Layer (Click to Sweep / Drag) */}
+                      {decorList.map((decor) => {
+                        const isRevealed = revealedDecorIds.includes(decor.id);
+                        const isWiggling = wigglingDecorId === decor.id;
+                        const swipedDir = swipedDecorDirections[decor.id];
+
+                        return (
+                          <div
+                            key={decor.id}
+                            onClick={(e) => handleDecorClick(decor, e)}
+                            className={`absolute transition-all duration-500 cursor-pointer ${
+                              isWiggling ? 'wiggle-effect' : ''
+                            }`}
+                            style={isRevealed ? {
+                              left: `${decor.x}%`,
+                              top: `${decor.y}%`,
+                              width: `${decor.width}%`,
+                              height: `${decor.height}%`,
+                              transform: `translate(-50%, -50%) translate(${swipedDir?.x ?? 0}px, ${swipedDir?.y ?? -160}px) rotate(${ (swipedDir?.x ?? 0) >= 0 ? 45 : -45 }deg) scale(0.6)`,
+                              opacity: 0,
+                              pointerEvents: 'none'
+                            } : {
+                              left: `${decor.x}%`,
+                              top: `${decor.y}%`,
+                              width: `${decor.width}%`,
+                              height: `${decor.height}%`,
+                              transform: `translate(-50%, -50%) scale(1)`,
+                            }}
+                          >
+                            <DecorSvg type={decor.type} color={decor.color} />
+                          </g>
+                        );
+                      })}
+
+                      {/* Spike Monkey Hint Visual Popup */}
+                      {monkeyHint && (
+                        <div 
+                          className="absolute w-12 h-12 z-50 pointer-events-none select-none spike-animate"
+                          style={{
+                            '--target-x': `${monkeyHint.targetX}%`,
+                            '--target-y': `${monkeyHint.targetY}%`,
+                          }}
+                        >
+                          <TrophySvg name="Singe Spike" className="w-full h-full" />
+                          <div className="bg-yellow-400 text-slate-950 font-black px-1.5 py-0.5 rounded text-[8px] absolute top-[-10px] left-[-5px] shadow-md border border-slate-900 leading-none">
+                            Par là-bas !
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Float-up floating score bonus alert bubble */}
+                      {floatingTexts.map((f) => (
+                        <span
+                          key={f.id}
+                          className={`absolute text-xs z-50 pointer-events-none float-text-active ${f.style}`}
+                          style={{ left: `${f.x}%`, top: `${f.y}%` }}
+                        >
+                          {f.text}
+                        </span>
+                      ))}
+
+                      {/* Incorrect Miss click indicator popup */}
+                      {missClicks.map((m) => (
+                        <div 
+                          key={m.id}
+                          className="absolute text-red-500 font-black text-lg md:text-xl pointer-events-none z-50 miss-click-animate"
+                          style={{ left: `${m.x}%`, top: `${m.y}%` }}
+                        >
+                          ❌
+                        </div>
+                      ))}
+
+                      {/* Spam Seismic wave shockwave */}
+                      {shockwaves.map((w) => (
+                        <div 
+                          key={w.id}
+                          className="absolute w-28 h-28 border-[6px] border-red-650/40 rounded-full z-45 pointer-events-none wave-animate"
+                          style={{ left: `${w.x}%`, top: `${w.y}%` }}
+                        />
+                      ))}
+
+                      {/* Flowing exploration popping particles */}
+                      {particles.map((p) => (
+                        <div
+                          key={p.id}
+                          className="absolute w-1.5 h-1.5 rounded-full pointer-events-none z-45 part-bullet"
+                          style={{
+                            '--cx': `${p.cx}%`,
+                            '--cy': `${p.cy}%`,
+                            '--mx': `${(p.cx + p.tx) / 2}%`,
+                            '--my': `${Math.min(p.cy, p.ty) - 10}%`,
+                            '--tx': `${p.tx}%`,
+                            '--ty': `${p.ty}%`,
+                            '--speed': p.speed,
+                            backgroundColor: p.color
+                          }}
+                        />
+                      ))}
+
+                    </div>
+
+                    {/* Spike guidance button and quotes */}
+                    <div className="mt-3 flex justify-between items-center bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                      <div className="flex items-center space-x-2 text-zinc-400 max-w-[70%]">
+                        <span className="text-base">🐒</span>
+                        <p className="text-[10px] italic leading-tight">
+                          "{currentLevel.quote}"
+                        </p>
+                      </div>
+
+                      <button 
+                        onClick={triggerSpikeMonkeyHint}
+                        className="bg-purple-650 hover:bg-purple-750 text-white font-bold px-3 py-1.5 rounded text-[10px] transition-all flex items-center space-x-1 uppercase"
+                      >
+                        <LucideIconMap name="Smile" size={12} />
+                        <span>Demander à Spike (-100 pts)</span>
+                      </button>
+                    </div>
+
+                  </div>
+
+                  {/* Right Panel: Task Checklist */}
+                  <div className="w-full md:w-64 bg-slate-950/80 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-xs font-black text-amber-400 border-b border-slate-955 pb-2 mb-3 uppercase tracking-wider flex items-center space-x-1">
+                        <LucideIconMap name="Check" size={14} />
+                        <span>Indices Recherchés ({foundItemIds.length}/5)</span>
+                      </h3>
+                      <div className="space-y-2">
+                        {itemsList.map((item) => {
+                          const isFound = foundItemIds.includes(item.id);
+                          const isBlocked = decorList.some(d => d.coversItemId === item.id && !revealedDecorIds.includes(d.id));
+                          
+                          return (
+                            <div 
+                              key={item.id}
+                              className={`flex items-center justify-between p-2 rounded-lg border text-xs transition-all ${
+                                isFound 
+                                  ? 'bg-emerald-950/40 border-emerald-900/60 text-emerald-400' 
+                                  : 'bg-slate-900 border-slate-850 text-zinc-300'
+                              }`}
+                            >
+                              <div className="flex items-center space-x-2">
+                                <span className={`w-4 h-4 rounded flex items-center justify-center border text-[10px] ${
+                                  isFound ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'bg-slate-950 border-slate-800'
+                                }`}>
+                                  {isFound && <LucideIconMap name="Check" size={10} />}
+                                </span>
+                                <span className={`${isFound ? 'line-through opacity-60' : ''}`}>
+                                  {item.name}
+                                </span>
+                              </div>
+
+                              {!isFound && isBlocked && (
+                                <span className="bg-amber-600/20 text-amber-400 text-[8px] px-1 py-0.5 rounded uppercase font-black tracking-widest animate-pulse">
+                                  Sous réserve
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-slate-855 text-[10px] text-zinc-500 leading-normal">
+                      💡 Cliquez sur les objets pour les ramasser. Les indices brillent légèrement. Utilisez Spike en cas de blocage d'exploration !
+                    </div>
+                  </div>
+
+                </div>
+              )}
+
+              {/* View 3: Intermediate level complete template */}
+              {gameState === 'level_complete' && (
+                <div className="text-center py-6 px-4 max-w-sm mx-auto min-h-[400px] flex flex-col justify-between">
+                  <div className="items-center flex flex-col pt-4">
+                    <div className="w-20 h-20 bg-amber-450/15 rounded-full flex items-center justify-center relative mb-4">
+                      <TrophySvg name={currentLevel.trophyName} className="w-16 h-16 animate-pulse" />
+                      <div className="absolute top-0 right-0 bg-yellow-400 text-slate-950 rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-black">
+                        ✓
+                      </div>
+                    </div>
+
+                    <h2 className="text-xl font-black text-white uppercase tracking-tight">
+                      Enquête Terminée !
+                    </h2>
+                    <p className="text-xs text-emerald-400 font-mono uppercase mt-0.5 leading-none">
+                      Trophée récupéré : {currentLevel.trophyName}
+                    </p>
+
+                    <p className="text-xs text-zinc-300 mt-3 italic leading-relaxed px-4">
+                      "{currentLevel.trophyDescription}"
+                    </p>
+
+                    <div className="w-full bg-slate-950/60 p-3 rounded-lg border border-slate-850 mt-4 text-left text-xs space-y-1.5">
+                      <div className="flex justify-between">
+                        <span className="text-zinc-400">Score de l'enquête:</span>
+                        <span className="text-yellow-300 font-mono font-bold">1250 pts</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-zinc-400">Faux pas:</span>
+                        <span className="text-red-400 font-mono">{wrongClicks} clics manqués</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-zinc-400">Total accumulé:</span>
+                        <span className="text-amber-400 font-mono font-black">{totalScore} pts</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6">
+                    {currentLevelIdx < levelsData.length - 1 ? (
+                      <button 
+                        onClick={() => triggerWipeTransition('playing', currentLevelIdx + 1)}
+                        className="w-full px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black rounded-lg uppercase text-xs tracking-wider hover:opacity-90 transform active:scale-95 transition-all flex items-center justify-center space-x-1.5"
+                      >
+                        <span>Continuer l'Enquête</span>
+                        <LucideIconMap name="ChevronRight" size={12} />
+                      </button>
+                    ) : (
+                      <button 
+                        onClick={() => triggerWipeTransition('all_completed')}
+                        className="w-full px-6 py-3 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black rounded-lg uppercase text-xs tracking-wider hover:opacity-90 transform active:scale-95 transition-all"
+                      >
+                        Victoire Finale !
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* View 4: Grand final winner podium */}
+              {gameState === 'all_completed' && (
+                <div className="text-center py-8 px-4 max-w-md mx-auto min-h-[400px] flex flex-col justify-between">
+                  <div className="items-center flex flex-col">
+                    <div className="text-5xl animate-bounce mb-3">🏆</div>
+                    <h2 className="text-2xl font-black text-white uppercase leading-none tracking-tight">
+                      Super Détective en Chef !
+                    </h2>
+                    <p className="text-xs text-yellow-300 font-mono uppercase tracking-widest mt-1">
+                      Enquête bouclée avec brio !
+                    </p>
+
+                    <div className="w-24 h-24 mt-4 relative">
+                      <TrophySvg name="Lionceau Blanc" className="w-20 h-20 animate-pulse mx-auto" />
+                      <div className="w-16 h-8 mx-auto">
+                        <PedestalSvg styleType="gold" />
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-zinc-350 max-w-xs mt-3 leading-relaxed">
+                      L'enquête d'Ace Ventura se solde par un triomphe absolu ! Tous les animaux de Miami ont retrouvé leurs pénates sécurisés.
+                    </p>
+
+                    <div className="w-full bg-slate-950 p-4 rounded-xl border border-slate-800 mt-4 space-y-2 text-left text-xs">
+                      <div className="flex justify-between items-center border-b border-slate-900 pb-1.5">
+                        <span className="text-zinc-400">Score de légende:</span>
+                        <span className="text-yellow-400 font-black text-sm font-mono">{totalScore} PTS</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-zinc-400">Faux clics:</span>
+                        <span className="text-zinc-300 font-mono">{wrongClicks}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-zinc-400">Indices demandés:</span>
+                        <span className="text-zinc-300 font-mono">{hintsUsed}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 space-y-3">
+                    <button 
+                      onClick={() => {
+                        playSound('click');
+                        setShowTrophyShelf(true);
+                      }}
+                      className="w-full py-3 bg-gradient-to-r from-amber-500 to-yellow-405 text-slate-950 font-black rounded-lg text-xs tracking-wider uppercase hover:opacity-90"
+                    >
+                      Voir ma Galerie d'Animaux
+                    </button>
+                    <button 
+                      onClick={handleStartGame}
+                      className="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-lg text-xs tracking-wider uppercase transition-all"
+                    >
+                      Recommencer l'Enquête
+                    </button>
+                  </div>
+                </div>
+              )}
+
+            </div>
+          )}
+
+          {/* Unified Swipe transition overlays styled with Ace silhouette logo */}
+          {transitionState && (
+            <div className="absolute inset-0 bg-slate-950/70 z-50 flex items-center justify-center pointer-events-none">
+              <div 
+                className={`w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center overflow-hidden border-2 border-slate-900 shadow-2xl ${
+                  transitionState === 'closing' ? 'transition-closing-active' : 'transition-opening-active'
+                }`}
+              >
+                <span className="text-[1.5px] font-black uppercase text-slate-950 tracking-tighter">Ace</span>
+              </div>
+            </div>
+          )}
+
+        </div>
+      );
+    }
+
+    // --- REUSA BLE LOCALIZED GRAPHICS ASSETS ---
+    const LucideIcon = ({ name, className = "w-5 h-5", size = 20, fill = "none" }) => {
+      const getPaths = (n) => {
+        switch (n) {
+          case 'Trophy':
+            return (
+              <g>
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34" />
+                <path d="M12 2a5 5 0 0 1 5 5v3c0 3.87-3.13 7-7 7s-7-3.13-7-7V7a5 5 0 0 1 5-5z" />
+              </g>
+            );
+          case 'Clock':
+            return (
+              <g>
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </g>
+            );
+          case 'Play':
+            return <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" />;
+          case 'RotateCcw':
+            return (
+              <g>
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <polyline points="3 3 3 8 8 8" />
+              </g>
+            );
+          case 'ChevronRight':
+            return <polyline points="9 18 15 12 9 6" />;
+          case 'Check':
+            return <polyline points="20 6 9 17 4 12" strokeWidth="3" />;
+          case 'MapPin':
+            return (
+              <g>
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </g>
+            );
+          case 'Smile':
+            return (
+              <g>
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                <line x1="9" y1="9" x2="9.01" y2="9" />
+                <line x1="15" y1="9" x2="15.01" y2="9" />
+              </g>
+            );
+          case 'Volume2':
+            return (
+              <g>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </g>
+            );
+          case 'VolumeX':
+            return (
+              <g>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="22" y1="9" x2="16" y2="15" />
+                <line x1="16" y1="9" x2="22" y2="15" />
+              </g>
+            );
+          case 'Sparkles':
+            return (
+              <g>
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z" />
+              </g>
+            );
+          case 'Award':
+            return (
+              <g>
+                <circle cx="12" cy="8" r="7" />
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+              </g>
+            );
+          case 'AlertCircle':
+            return (
+              <g>
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </g>
+            );
+          case 'ShieldAlert':
+            return (
+              <g>
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </g>
+            );
+          default:
+            return null;
+        }
+      };
+
+      return (
+        <svg 
+          viewBox="0 0 24 24" 
+          width={size} 
+          height={size} 
+          stroke="currentColor" 
+          strokeWidth="2" 
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+          fill={fill} 
+          className={className}
+        >
+          {getPaths(name)}
+        </svg>
+      );
+    };
+
+    // Render the React components tree inside root node
+    const container = document.getElementById('root');
+    const root = ReactDOM.createRoot(container);
+    root.render(<App />);
+  </script>
+</body>
+</html>
